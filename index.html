@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion &amp; Design Keywords Atlas — 35 Live Interactive Samples</title>
+  <meta name="description" content="Interactive reference site showcasing 35 live UI/UX, scrollytelling, 3D motion, visual style, micro-interaction, and typography keyword demos ready for GitHub Pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Reusable SVG Noise Filter for Grain Overlay -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <defs>
+      <filter id="atlas-grain-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Subtle Ambient Backdrop -->
+  <div class="shell-ambient" aria-hidden="true">
+    <div class="amb-orb amb-a"></div>
+    <div class="amb-orb amb-b"></div>
+    <div class="shell-grid"></div>
+  </div>
+
+  <!-- Top Navigation Shell -->
+  <header class="shell-header">
+    <a href="#/" class="brand-link" aria-label="Go to homepage">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Keywords Atlas</span>
+      <span class="brand-ver">35 DEMOS</span>
+    </a>
+
+    <nav class="shell-mini-nav" id="shell-mini-nav" aria-label="Quick topic jump"></nav>
+
+    <div class="shell-actions">
+      <button class="shell-btn" id="btn-random-demo" title="Open a random live sample">🎲 Random</button>
+    </div>
+  </header>
+
+  <!-- Main SPA Mount -->
+  <main id="app" class="app-root" tabindex="-1"></main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (ordered cleanly, zero build step) -->
+  <script src="data.js"></script>
+  <script src="demos-motion.js"></script>
+  <script src="demos-styles.js"></script>
+  <script src="demos-micro-type.js"></script>
+  <script src="demos-prompts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
